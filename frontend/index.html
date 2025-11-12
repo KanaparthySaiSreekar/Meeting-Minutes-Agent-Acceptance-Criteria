@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Minutes Agent</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Meeting Minutes Agent</h1>
+            <p class="subtitle">AI-powered meeting summarization and action item tracking</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-button active" data-tab="new-meeting">New Meeting</button>
+            <button class="tab-button" data-tab="meetings-list">All Meetings</button>
+        </nav>
+
+        <!-- New Meeting Tab -->
+        <div id="new-meeting" class="tab-content active">
+            <div class="card">
+                <h2>Create New Meeting</h2>
+                <form id="meeting-form">
+                    <div class="form-group">
+                        <label for="meeting-title">Meeting Title</label>
+                        <input type="text" id="meeting-title" required placeholder="e.g., Q4 Planning Meeting">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transcript">Meeting Transcript</label>
+                        <textarea
+                            id="transcript"
+                            rows="10"
+                            required
+                            placeholder="Paste your meeting transcript here..."></textarea>
+                        <small>Or upload an audio file (audio transcription not yet implemented in MVP)</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Create Meeting</button>
+                </form>
+            </div>
+
+            <!-- Meeting Results -->
+            <div id="meeting-results" class="card" style="display: none;">
+                <h2>Meeting Minutes</h2>
+
+                <div class="meeting-info">
+                    <h3 id="result-title"></h3>
+                    <p class="meeting-date" id="result-date"></p>
+                </div>
+
+                <div class="section">
+                    <h3>Summary</h3>
+                    <p id="summary-text" class="summary-text"></p>
+                </div>
+
+                <div class="section" id="decisions-section" style="display: none;">
+                    <h3>Decisions Made</h3>
+                    <ul id="decisions-list" class="decisions-list"></ul>
+                </div>
+
+                <div class="section" id="agenda-section" style="display: none;">
+                    <h3>Agenda Coverage</h3>
+                    <p id="agenda-text" class="agenda-text"></p>
+                </div>
+
+                <div class="section">
+                    <h3>Action Items</h3>
+                    <div id="action-items-list" class="action-items-list"></div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-secondary" onclick="resetForm()">Create Another Meeting</button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Generating meeting minutes...</p>
+            </div>
+
+            <!-- Error Display -->
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </div>
+
+        <!-- Meetings List Tab -->
+        <div id="meetings-list" class="tab-content">
+            <div class="card">
+                <h2>All Meetings</h2>
+                <div id="meetings-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
