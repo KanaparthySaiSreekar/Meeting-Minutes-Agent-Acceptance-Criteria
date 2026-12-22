@@ -13,6 +13,7 @@ class AIService:
         if not api_key:
             raise ValueError("ANTHROPIC_API_KEY environment variable not set")
         self.client = Anthropic(api_key=api_key)
+        self.model = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-6")
 
     def summarize_meeting(self, transcript: str) -> Dict:
         """
@@ -50,15 +51,18 @@ For action items without clear owners or due dates, use null."""
 
         try:
             message = self.client.messages.create(
-                model="claude-3-5-sonnet-20241022",
-                max_tokens=2000,
+                model=self.model,
+                max_tokens=8000,
+                output_config={"effort": "medium"},
                 messages=[
                     {"role": "user", "content": prompt}
                 ]
             )
 
             # Extract text from response
-            response_text = message.content[0].text
+            if message.stop_reason != "end_turn":
+                raise ValueError(f"No usable answer from the model ({message.stop_reason})")
+            response_text = "".join(block.text for block in message.content if block.type == "text")
 
             # Parse JSON from response
             # Sometimes Claude wraps JSON in markdown code blocks

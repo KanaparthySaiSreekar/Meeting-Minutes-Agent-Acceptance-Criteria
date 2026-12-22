@@ -39,7 +39,7 @@ uvicorn backend.main:app --reload                 # http://localhost:8000
 pytest tests/ -v
 ```
 
-The app reads `ANTHROPIC_API_KEY` on import, so the tests need it set too.
+The app reads `ANTHROPIC_API_KEY` on import, so the tests need it set too. Set `ANTHROPIC_MODEL` to use a different Claude model.
 
 ## Status
 
